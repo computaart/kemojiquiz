@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💕 K-Emoji Idol Quiz 2025 | 케이팝 이모지 퀴즈</title>
+  <style>
+    :root {
+      --bg:#faf6ff; --bg2:#fffbea; --card:#ffffff; --ink:#2a2230; --muted:#7d6f86;
+      --brand:#7f66ff; --brand2:#ffd84f;
+      --radius:18px; --ring: 0 0 0 6px rgba(162,122,255,.18);
+      --emoji-font: 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','EmojiOne Color','Twemoji Mozilla','Segoe UI Symbol';
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif, var(--emoji-font);
+      color:var(--ink);
+      background:
+        radial-gradient(40px 40px at 15% 10%, #f0e6ff88 20%, transparent 45%),
+        radial-gradient(40px 40px at 85% 90%, #fff2ce88 20%, transparent 45%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+    }
+    .card{background:var(--card);border-radius:var(--radius);padding:28px 24px;max-width:640px;width:94%;text-align:center;border:1px solid #ede0ff;box-shadow:0 12px 40px rgba(177,142,255,.18),0 6px 20px rgba(255,220,150,.18);}    
+    h1,h2,h3{margin:8px 0 6px 0}
+    p{color:var(--muted)}
+    .titleEmoji{font-size:28px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.08));}
+
+    button{cursor:pointer;border:none;border-radius:14px;padding:14px 24px;margin:8px;font-weight:800;letter-spacing:.2px;transition:transform .08s ease, box-shadow .15s ease; width:auto}
+    .btnXL{width:45%; max-width:280px}
+    .btn{color:#fff;background:var(--brand);box-shadow:0 10px 24px rgba(127,102,255,.35)}
+    .btn.secondary{background:var(--brand2);color:#3f3000;box-shadow:0 8px 18px rgba(255,240,180,.35);border:1px solid #ffe07a}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:scale(.98)}
+    .btn[disabled]{opacity:.6;cursor:not-allowed;box-shadow:none}
+
+    .btnRow{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:50px}
+
+    .options{display:flex;flex-direction:column;align-items:center;margin-bottom:50px}
+    .choice{display:block;width:90%;max-width:520px}
+    .choice.selected{background:var(--brand);color:#fff;box-shadow:var(--ring)}
+
+    .emoji{font-size:48px;margin:12px 0 18px;animation:floaty 3s ease-in-out infinite;white-space:nowrap;overflow:hidden;font-family: var(--emoji-font), inherit; line-height:1.15}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+    .heartRow{display:flex;justify-content:center;gap:6px;margin:6px 0 12px}
+    .heart{font-size:18px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.08))}
+
+    input#nick{padding:12px 14px;border-radius:12px;border:1px solid #eddcff;width:85%;background:#fff;box-shadow:inset 0 1px 0 rgba(178,139,255,.15);margin-bottom:50px}
+    ul{list-style:none;padding:0;text-align:left}
+    .resultCard{background:#fbf8ff;border:1px solid #f3e1ff;padding:14px;border-radius:14px}
+    .resultCard.correct{border:2px solid var(--brand);background:#f3eaff}
+
+    /* ResultLevel 강조 + 펄(pearlescent) 효과 */
+    .gradeBanner{
+      position:relative;
+      margin:10px 0 16px; padding:14px 16px; border-radius:16px;
+      border:3px solid #ffea00; /* 쨍한 노랑 아웃라인 */
+      background:
+        linear-gradient(90deg,#ffe94a 0%, #fff176 50%, #ffe94a 100%);
+      overflow:hidden;
+      box-shadow:0 0 10px rgba(255,255,150,0.8);
+    }
+    /* 잔펄 점박이 */
+    .gradeBanner::before{
+      content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+      background:
+        radial-gradient(6px 6px at 10% 20%, rgba(255,255,255,.9) 0 35%, transparent 40%),
+        radial-gradient(5px 5px at 80% 30%, rgba(255,255,255,.75) 0 35%, transparent 40%),
+        radial-gradient(6px 6px at 30% 70%, rgba(255,255,255,.85) 0 35%, transparent 40%),
+        radial-gradient(5px 5px at 60% 60%, rgba(255,255,255,.8) 0 35%, transparent 40%);
+      mix-blend-mode: screen;
+    }
+    /* 움직이는 쉬머 */
+    .gradeBanner::after{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.6) 40%, rgba(255,255,255,.9) 50%, rgba(255,255,255,.6) 60%, transparent 100%);
+      transform: translateX(-100%);
+      animation: shimmer 3s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+    @keyframes shimmer{ 0%{transform:translateX(-120%)} 60%{transform:translateX(120%)} 100%{transform:translateX(120%)} }
+
+    .gradeBanner .ResultLevel{color:#2a2230; text-shadow:0 2px 4px rgba(255,255,255,.5)}
+    .gradeText{background:linear-gradient(90deg,#fff,#fff);-webkit-background-clip:text;background-clip:text;color:#2a2230;font-weight:900;font-size:1.7em;display:block;margin-top:6px}
+
+    .langGroup{display:flex;gap:8px;justify-content:center;margin:8px 0;flex-wrap:wrap}
+    .langBtn.selected{outline:3px solid rgba(178,139,255,.55)}
+
+    /* Share popup */
+    .popup-share{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:20px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:100;max-width:380px;width:92%;text-align:center;border:1px solid #eee}
+    .popup-share h3{margin:0 0 6px;color:#6d55ff}
+    .popup-share .desc{font-size:12px;color:#7d6f86;margin-bottom:10px}
+    .share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px 0;align-items:stretch}
+    .share-btn{display:flex;align-items:center;justify-content:center;border-radius:12px;padding:10px 12px;font-weight:800;gap:8px}
+    .x{background:#000;color:#fff}
+    .fb{background:#1877f2;color:#fff}
+    .kk{background:#fee500;color:#000}
+    .etc{background:#f0f0f3;color:#222}
+    .copy{background:#7f66ff;color:#fff;width:100%;margin-top:6px}
+    .popup-actions{margin-top:8px}
+    .popup-share button{margin:6px auto;border:none}
+    .share-grid .share-btn{width:100%; height:44px}
+    .copy{width:100%; height:48px}
+    .icon{width:16px;height:16px;display:inline-block}
+    /* toast */
+    .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#2a2230;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:14px;z-index:200;opacity:0;animation:toastIn .2s ease forwards}
+    @keyframes toastIn{to{opacity:1;}}
+    .toast.hide{animation:toastOut .25s ease forwards}
+    @keyframes toastOut{to{opacity:0; transform:translateX(-50%) translateY(6px);}}
+  </style>
+</head>
+<body>
+  <div class="card"><div id="stage"></div></div>
+  <script>
+    // ---------- 데이터 유틸 ----------
+    const EMOJI_BANK=["💖","🎀","✨","🌟","🔥","🌈","💫","🎶","🕺","💃","🌙","🌊","⚡","🍭","🍑","🍒","🌸","🌼","🫧","🎧"];
+    function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+    function choice(arr){return arr[randInt(0,arr.length-1)]}
+    function normalizeEmoji(str){
+      // 일부 최신 이모지가 기기에서 미지원일 경우 대체
+      // 🫧(U+1FAE7) -> 💦 로 교체
+      return str.replace(/🫧/g, '💦');
+    }
+    function makeEmojiSeq(){
+      const n=randInt(5,8); let out=""; for(let i=0;i<n;i++) out+=choice(EMOJI_BANK); 
+      return normalizeEmoji(out);
+    }
+    function generateQuizBank(){const bank=[];for(let i=1;i<=100;i++){const artistKo=`가수${i}`;const titleKo=`노래${i}`;const artistEn=`Artist${i}`;const titleEn=`Song${i}`;const artistJp=`アーティスト${i}`;const titleJp=`ソング${i}`;const correct={ko:`[${artistKo}] - ${titleKo}`,en:`[${artistEn}] - ${titleEn}`,jp:`[${artistJp}] - ${titleJp}`};const options=[0,1,2].map(n=>{const j=((i+n*7)%100)+1;return{ko:`[가수${j}] - 노래${j}`,en:`[Artist${j}] - Song${j}`,jp:`[アーティスト${j}] - ソング${j}`};});options.push(correct);for(let k=options.length-1;k>0;k--){const r=randInt(0,k);[options[k],options[r]]=[options[r],options[k]];}const correctIndex=options.findIndex(o=>o.ko===correct.ko&&o.en===correct.en&&o.jp===correct.jp);bank.push({question:makeEmojiSeq(),options,correct:correctIndex});}return bank;}
+    const QUIZ_BANK=generateQuizBank();
+
+    // ===== JSON 로더 (songs.json) 추가 =====
+    const DATA_URL = './songs.json';
+    async function loadSongs(){
+      const res = await fetch(DATA_URL, { cache:'no-store' });
+      if(!res.ok) throw new Error('songs.json load failed');
+      const json = await res.json();
+      if(!json || !Array.isArray(json.data)) throw new Error('bad schema');
+      return json.data;
+    }
+
+    // 시트/JSON 스키마 → 현재 퀴즈 포맷(4지선다) 변환
+    function buildQuizFromSongs(songs){
+      const pool = songs.slice();
+      for(let i=pool.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[pool[i],pool[r]]=[pool[r],pool[i]];}
+      const picked = pool.slice(0, Math.min(10, pool.length));
+
+      const optOf = (s)=>({
+        ko:`[${s.artist.ko}] - ${s.title.ko}`,
+        en:`[${s.artist.en}] - ${s.title.en}`,
+        jp:`[${s.artist.jp}] - ${s.title.jp}`,
+      });
+
+      // songs가 4개 미만이면 안전하게 로컬 더미로 폴백
+      if(songs.length < 4){
+        return shuffleInPlace(QUIZ_BANK.slice()).slice(0,10);
+      }
+
+      return picked.map((s)=>{
+        const base = songs.filter(x=>x.id!==s.id);
+        // 오답 3개 샘플링
+        for(let i=base.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[base[i],base[r]]=[base[r],base[i]];}
+        const distract = base.slice(0,3);
+
+        const correct = optOf(s);
+        const options = [optOf(distract[0]), optOf(distract[1]), optOf(distract[2]), correct];
+        for(let i=options.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[options[i],options[r]]=[options[r],options[i]];}
+        const correctIndex = options.findIndex(o=>o.ko===correct.ko && o.en===correct.en && o.jp===correct.jp);
+
+        return { question: normalizeEmoji(String(s.emojis||'')), options, correct: correctIndex };
+      });
+    }
+
+    // ---------- 상태 ----------
+    let lang='ko',nickname='',idx=0;let answers=new Array(10).fill(null);let selectedQuiz=[];
+    const stage=document.getElementById('stage');
+    function shuffleInPlace(arr){for(let i=arr.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[arr[i],arr[r]]=[arr[r],arr[i]];}return arr;}
+
+    // ---------- 화면: Title ----------
+    function renderTitle(){
+      const subKo='2025년 발매 케이팝 곡 이모지 맞추기';
+      const subEn='Guess the 2025 K‑Pop hits from emojis!';
+      const subJp='2025年発売のK‑Pop曲を絵文字で当てよう！';
+      const placeholderMap={ko:'닉네임을 적어주세요 (10자 이하)',en:'Enter your nickname (max 10)',jp:'ニックネームを入力してください（10文字以内）'};
+      const startLabelMap={ko:'시작하기',en:'Start',jp:'スタート'};
+      const subText=lang==='ko'?subKo:lang==='en'?subEn:subJp;
+      const placeholder=placeholderMap[lang];
+      const startLabel=startLabelMap[lang];
+      stage.innerHTML=`
+        <div class="titleEmoji">💜🌟💛</div>
+        <h1>💕 K‑Emoji Idol Quiz 2025 💕</h1>
+        <p>${subText}</p>
+        <div class='langGroup btnRow' style="margin-top:12px">
+          <button class='btn secondary langBtn ${lang==='en'?'selected':''}' id='en'>English</button>
+          <button class='btn secondary langBtn ${lang==='ko'?'selected':''}' id='ko'>한국어</button>
+          <button class='btn secondary langBtn ${lang==='jp'?'selected':''}' id='jp'>日本語</button>
+        </div>
+        <div style='margin-top:6px'>
+          <input id='nick' maxlength='10' placeholder='${placeholder}' />
+        </div>
+        <button class='btn btnXL' id='startBtn' style='margin-top:10px'>${startLabel}</button>`;
+      document.getElementById('en').onclick=()=>{lang='en';renderTitle();};
+      document.getElementById('ko').onclick=()=>{lang='ko';renderTitle();};
+      document.getElementById('jp').onclick=()=>{lang='jp';renderTitle();};
+      document.getElementById('startBtn').onclick=()=>{
+        nickname=(document.getElementById('nick').value.trim()||(lang==='ko'?'손님':lang==='en'?'Guest':'ゲスト')).slice(0,10);
+        startQuiz();
+      };
+    }
+
+    // ---------- 퀴즈 ----------
+    async function startQuiz(){
+      try{
+        const songs = await loadSongs();
+        const built = buildQuizFromSongs(songs);
+        // built가 이미 최대 10개로 생성됨
+        selectedQuiz = built.length ? built : shuffleInPlace(QUIZ_BANK.slice()).slice(0,10);
+      }catch(e){
+        console.warn('songs.json 사용 실패 → 로컬 더미로 진행', e);
+        selectedQuiz = shuffleInPlace(QUIZ_BANK.slice()).slice(0,10);
+      }
+      idx=0; answers=new Array(10).fill(null); renderQuiz();
+    }
+    function renderQuiz(){
+      const q=selectedQuiz[idx];
+      const prevTxt=lang==='ko'?'이전':lang==='en'?'Previous':'前へ';
+      const nextTxt=lang==='ko'?(idx===9?'결과보기':'다음'):lang==='en'?(idx===9?'Result':'Next'):'次へ';
+      const questionTxt=lang==='ko'?'문제':lang==='en'?'Question':'問題';
+      const hearts=Array.from({length:10},(_,i)=>`<span class='heart'>${answers[i]!==null?'💜':'🤍'}</span>`).join('');
+      stage.innerHTML=`
+        <div class='heartRow'>${hearts}</div>
+        <h3>${questionTxt} ${idx+1}/10</h3>
+        <div class='emoji' id='emojiLine'>${q.question}</div>
+        <div class='options'>
+          ${q.options.map((opt,i)=>`<button class='btn secondary choice ${answers[idx]===i?'selected':''}' data-i='${i}'>${opt[lang]}</button>`).join('')}
+        </div>
+        <div class='btnRow'>
+          <button class='btn secondary' id='prev' ${idx===0?'disabled':''}>⟵ ${prevTxt}</button>
+          <button class='btn' id='next'>${nextTxt} ⟶</button>
+        </div>`;
+      const len=q.question.length;const emojiEl=document.getElementById('emojiLine');let size=56;if(len>=7)size=38;else if(len>=5)size=46;emojiEl.style.fontSize=size+'px';
+      document.querySelectorAll('.choice').forEach(btn=>btn.onclick=(e)=>selectAnswer(e));
+      document.getElementById('prev').onclick=()=>{if(idx>0){idx--;renderQuiz();}};
+      document.getElementById('next').onclick=()=>{if(idx<9){idx++;renderQuiz();}else renderResult();};
+    }
+    function selectAnswer(e){const i=parseInt(e.currentTarget.dataset.i,10);answers[idx]=(answers[idx]===i)?null:i;renderQuiz();}
+
+    // ---------- 결과 ----------
+    function rankLabel(score){
+      const tableKo=[{min:0,label:'연습생 (Trainee of Tears) 🐣'},{min:4,label:'팬 입문자 (Lightstick Beginner) ✨'},{min:6,label:'K‑Pop 석사 (Beat Graduate) 🎓'},{min:8,label:'K‑Pop 박사 (Idol Whisperer) 🧠💿'},{min:10,label:'전설의 덕후 (Legendary Stan) 👑'}];
+      const tableEn=[{min:0,label:'Rookie Trainee 🐣'},{min:4,label:'Lightstick Beginner ✨'},{min:6,label:'Beat Graduate 🎓'},{min:8,label:'Idol Whisperer 🧠💿'},{min:10,label:'Legendary Stan 👑'}];
+      const tableJp=[{min:0,label:'練習生 🐣'},{min:4,label:'ファン初心者 ✨'},{min:6,label:'K‑Pop修士 🎓'},{min:8,label:'K‑Pop博士 🧠💿'},{min:10,label:'伝説のオタク 👑'}];
+      const t=lang==='ko'?tableKo:lang==='en'?tableEn:tableJp;const sorted=t.slice().reverse();
+      for(const row of sorted){if(score>=row.min)return row.label;}return sorted[sorted.length-1].label;
+    }
+
+    function renderResult(){
+      let score=0; const sheet=[];
+      selectedQuiz.forEach((q,i)=>{const ok=answers[i]===q.correct; if(ok)score++; sheet.push({i:i+1,emoji:q.question,correct:q.options[q.correct][lang],chosen:answers[i]!==null?q.options[answers[i]][lang]:(lang==='ko'?'미응답':lang==='en'?'No answer':'未回答'),ok});});
+      const resultTxt=lang==='ko'?'결과':lang==='en'?'Result':'結果';
+      const scoreTxt=lang==='ko'?`총 점수: ${score}/10`:lang==='en'?`Score: ${score}/10`:`スコア: ${score}/10`;
+      const grade=rankLabel(score);
+      const shareTxt=lang==='ko'?'공유하기':lang==='en'?'Share':'シェア';
+      const retryTxt=lang==='ko'?'다시하기':lang==='en'?'Retry':'もう一度';
+      const nickLabel=(lang==='ko')?`<b class='nick'>${nickname}</b>님은`:(lang==='en')?`<b class='nick'>${nickname}</b> is`:`<b class='nick'>${nickname}</b>は`;
+      const isLabel=(lang==='ko')?'입니다!':(lang==='en')?'!':'です！';
+      const answersList=sheet.map(row=>{
+        const mark=row.ok ? '✅' : '❌';
+        const cls=row.ok ? 'resultCard correct' : 'resultCard';
+        return `<li class='${cls}' style='margin:8px 0'>${row.i}. ${row.emoji}<br>
+          <small>${lang==='ko'?'정답':'Answer'}: <b>${row.correct}</b></small><br>
+          <small>${lang==='ko'?'내 선택':'Your pick'}: ${row.chosen} ${mark}</small></li>`;
+      }).join('');
+
+      stage.innerHTML=`
+        <div class="titleEmoji">🎉🎶🌟</div>
+        <h2>${resultTxt}</h2>
+        <div class='gradeBanner'>
+          ✨ <div class='ResultLevel'>${nickLabel}<br><span class='gradeText'>${grade}</span><br>${isLabel}</div> ✨
+        </div>
+        <p>${scoreTxt}</p>
+        <ul>${answersList}</ul>
+        <div class='btnRow'>
+          <button class='btn' id='share'>${shareTxt}</button>
+          <button class='btn secondary' id='retry'>${retryTxt}</button>
+        </div>`;
+
+      document.getElementById('retry').onclick=()=>renderTitle();
+      document.getElementById('share').onclick=()=>openShare(score, grade);
+    }
+
+    // ---------- 공유 팝업 ----------
+    function openShare(score, grade){
+      const url = location.href;
+      const text = (lang==='ko')
+        ? `${nickname} — ${score}/10점 (${grade}) | K‑Emoji Idol Quiz 2025`
+        : (lang==='en')
+          ? `${nickname} — ${score}/10 (${grade}) | K‑Emoji Idol Quiz 2025`
+          : `${nickname} — ${score}/10 (${grade}) | K‑Emoji Idol Quiz 2025`;
+      const title = 'K‑Emoji Idol Quiz 2025';
+
+      const popup=document.createElement('div');
+      popup.className='popup-share';
+      popup.innerHTML=`
+        <h3>${lang==='ko'?'결과 공유하기':lang==='en'?'Share your result':'結果をシェア'}</h3>
+        <div class='desc'>${lang==='ko'?'멋진 결과를 친구들에게 자랑해 보세요! (이 페이지 URL이 공유됩니다)':lang==='en'?'Show off your score to friends! (This page URL will be shared)':'スコアを友だちにシェアしよう！（このページのURLが共有されます）'}</div>
+        <div class='share-grid'>
+          <button class='share-btn x' id='btnX'>
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="#fff" class="icon" style="margin-right:6px"><path d="M18.244 2H21.5l-7.51 8.58L22.5 22h-6.09l-4.77-5.52L5.9 22H2.64l8.04-9.18L1.5 2h6.21l4.31 4.98L18.244 2zm-1.07 18h1.68L7.93 4h-1.7l10.934 16z"></path></svg>
+            X
+          </button>
+          <button class='share-btn fb' id='btnFb'>
+            <span class='icon'>f</span> Facebook
+          </button>
+          <button class='share-btn kk' id='btnKk'>
+            <span class='icon'>💬</span> 카카오톡
+          </button>
+          <button class='share-btn etc' id='btnEtc'>
+            <span class='icon'>⋯</span> ${lang==='ko'?'기타 공유':lang==='en'?'More...':'その他共有'}
+          </button>
+        </div>
+        <button class='share-btn copy' id='btnCopy'>📋 ${lang==='ko'?'링크 복사 (Copy URL)':lang==='en'?'Copy URL':'リンクをコピー'}</button>
+        <div class='popup-actions'><button class='btn secondary' id='btnClose'>${lang==='ko'?'닫기':lang==='en'?'Close':'閉じる'}</button></div>
+      `;
+      document.body.appendChild(popup);
+
+      // Handlers
+      popup.querySelector('#btnX').onclick=()=>{
+        const u = 'https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);
+        window.open(u,'_blank');
+      };
+      popup.querySelector('#btnFb').onclick=()=>{
+        window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank');
+      };
+      popup.querySelector('#btnKk').onclick=async()=>{
+        if(navigator.share){
+          try{ await navigator.share({title, text, url}); }catch(e){}
+        } else {
+          try{ await navigator.clipboard.writeText(url); showToast(lang==='ko'?'링크를 복사했어요! 카카오톡에 붙여 넣어 공유하세요.':'URL copied! Paste it into KakaoTalk.'); }catch(e){ showToast('Copy failed'); }
+        }
+      };
+      popup.querySelector('#btnEtc').onclick=async()=>{
+        if(navigator.share){ try{ await navigator.share({title, text, url}); }catch(e){} }
+        else { showToast(lang==='ko'?'이 브라우저는 시스템 공유를 지원하지 않아요.':'System share is not supported in this browser.'); }
+      };
+      popup.querySelector('#btnCopy').onclick=async()=>{
+        try{ await navigator.clipboard.writeText(url); showToast(lang==='ko'?'링크를 복사했어요!':'URL copied!'); }catch(e){ showToast('Copy failed'); }
+      };
+      popup.querySelector('#btnClose').onclick=()=>{ popup.remove(); };
+    }
+
+    // 토스트 유틸
+    function showToast(msg){
+      const t=document.createElement('div');
+      t.className='toast'; t.textContent=msg; document.body.appendChild(t);
+      setTimeout(()=>{ t.classList.add('hide'); setTimeout(()=>t.remove(), 260); }, 1800);
+    }
+
+    // 간단한 콘솔 테스트
+    (function selfTests(){ const prev=lang; lang='en'; console.assert(rankLabel(0).includes('Rookie'),'rankLabel EN low'); console.assert(rankLabel(9).includes('Idol'),'rankLabel EN high'); lang='ko'; console.assert(rankLabel(0).includes('연습생'),'rankLabel KO low'); console.assert(rankLabel(10).includes('전설'),'rankLabel KO perfect'); lang=prev; })();
+
+    // 시작
+    renderTitle();
+  </script>
+</body>
+</html>

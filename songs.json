@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "data": [
+    {
+      "id": "2025‑001",
+      "year": 2025,
+      "emojis": "👉❓🍭😋💖👉❓🍭😋💖",
+      "artist": {
+        "ko": "뉴진스",
+        "en": "NewJeans",
+        "jp": "NewJeans"
+      },
+      "title": {
+        "ko": "How Sweet",
+        "en": "How Sweet",
+        "jp": "How Sweet"
+      },
+      "tags": [
+        "kpop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "2025‑002",
+      "year": 2025,
+      "emojis": "💋😚💋😚➡️📲💋✅",
+      "artist": {
+        "ko": "로제",
+        "en": "Rose",
+        "jp": "Rose"
+      },
+      "title": {
+        "ko": "APT",
+        "en": "APT",
+        "jp": "APT"
+      },
+      "tags": [
+        "kpop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "2025‑003",
+      "year": 2025,
+      "emojis": "🏠🍯🏠🏠🤢🏠🔙🌼😵‍💫❤️",
+      "artist": {
+        "ko": "G-Dragon",
+        "en": "G-Dragon",
+        "jp": "G-Dragon"
+      },
+      "title": {
+        "ko": "Home Sweet Home",
+        "en": "Home Sweet Home",
+        "jp": "Home Sweet Home"
+      },
+      "tags": [
+        "kpop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "2025‑004",
+      "year": 2025,
+      "emojis": "🚨🏃💥↗️📢❓🤔👫🌌📍 ",
+      "artist": {
+        "ko": "Aespa",
+        "en": "Aespa",
+        "jp": "Aespa"
+      },
+      "title": {
+        "ko": "Supernova",
+        "en": "Supernova",
+        "jp": "Supernova"
+      },
+      "tags": [
+        "kpop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "2025‑005",
+      "year": 2025,
+      "emojis": "🤘🎸🙋👑💅🏻🙋😍🙋🙋🙋",
+      "artist": {
+        "ko": "제니",
+        "en": "Jennie",
+        "jp": "Jennie"
+      },
+      "title": {
+        "ko": "Like Jennie",
+        "en": "Like Jennie ",
+        "jp": "Like Jennie "
+      },
+      "tags": [
+        "kpop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "2025‑006",
+      "year": 2025,
+      "emojis": "🌞🌞🌞😋🌞🌞🌞🏆✌️♠️",
+      "artist": {
+        "ko": "아이브",
+        "en": "Ive",
+        "jp": "Ive"
+      },
+      "title": {
+        "ko": "해야",
+        "en": "Heya",
+        "jp": "Heya"
+      },
+      "tags": [
+        "kpop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "2025‑007",
+      "year": 2025,
+      "emojis": "🚀⬆️⬆️⬆️🙌✨🏆💰🥇",
+      "artist": {
+        "ko": "헌트릭스",
+        "en": "Huntrix",
+        "jp": "Huntrix"
+      },
+      "title": {
+        "ko": "Golden",
+        "en": "Golden",
+        "jp": "Golden"
+      },
+      "tags": [
+        "kpop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "2025‑008",
+      "year": 2025,
+      "emojis": "👉👉👉👉🧲👉👉👉❤️🔥 ",
+      "artist": {
+        "ko": "아일릿",
+        "en": "ILLIT",
+        "jp": "ILLIT"
+      },
+      "title": {
+        "ko": "Magnetic",
+        "en": "Magnetic",
+        "jp": "Magnetic"
+      },
+      "tags": [
+        "kpop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "2025‑009",
+      "year": 2025,
+      "emojis": "😮‍💨💨💨😮‍💨💨💨",
+      "artist": {
+        "ko": "예지",
+        "en": "Yeji",
+        "jp": "Yeji"
+      },
+      "title": {
+        "ko": "Air",
+        "en": "Air",
+        "jp": "Air"
+      },
+      "tags": [
+        "kpop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "2025‑010",
+      "year": 2025,
+      "emojis": "🙈1️⃣2️⃣3️⃣🏃‍♂️🎵🏃‍♀️🎵🏃‍♂️",
+      "artist": {
+        "ko": "블랙핑크",
+        "en": "Blackpink",
+        "jp": "Blackpink"
+      },
+      "title": {
+        "ko": "뛰어",
+        "en": "Jump",
+        "jp": "Jump"
+      },
+      "tags": [
+        "kpop"
+      ],
+      "difficulty": 1
+    }
+  ]
+}
